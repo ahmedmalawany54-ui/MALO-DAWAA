@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malo Dwaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6d3df0"/><stop offset="1" stop-color="#ec72c4"/></linearGradient></defs>
+        <rect width="40" height="40" rx="12" fill="url(#lg)"/>
+        <g transform="rotate(-45 20 20)">
+          <rect x="8" y="14" width="24" height="12" rx="6" fill="#fff"/>
+          <path d="M20 14h6a6 6 0 0 1 0 12h-6z" fill="#ffc2e6"/>
+        </g>
+      </svg>
+      <span data-i18n="brand">Malo Dwaa</span>
+    </div>
+    <nav class="nav">
+      <a href="#check" data-i18n="nav1">Check</a>
+      <a href="#features" data-i18n="nav2">Features</a>
+      <a href="#about" data-i18n="nav3">About</a>
+      <a href="portal.html">حساب المريض / الطبيب</a>
+    </nav>
+    <div class="actions">
+      <button id="langBtn" class="pill" type="button">العربية</button>
+      <button id="themeBtn" class="pill" type="button" aria-label="Theme">☀️</button>
+    </div>
+  </header>
+
+  <section class="wrap hero3d" id="home">
+    <div class="hero-text">
+      <span class="tag" data-i18n="tag">Free educational tool</span>
+      <h1 id="headline" class="headline"></h1>
+      <p class="sub" data-i18n="subtitle">Type medicine names in Arabic, English or Franco-Arabic. Spelling mistakes are fine.</p>
+      <div class="cta">
+        <a href="#check" class="primary" data-i18n="heroCta">Check now</a>
+        <p class="cta-text" data-i18n="heroText">Type one medicine to read about it, or several to check their interactions.</p>
+      </div>
+    </div>
+    <div class="cap-wrap" aria-hidden="true">
+      <div class="cap-tilt"><div class="capsule" id="capsule"></div></div>
+      <span class="orb3d o1"></span><span class="orb3d o2"></span><span class="orb3d o3"></span>
+    </div>
+  </section>
+
+  <main class="container" id="check">
+    <section class="card glass searchcard">
+      <div class="chipbox" id="chipBox">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+        <div class="chips" id="chips"></div>
+        <input id="drugInput" type="text" autocomplete="off" spellcheck="false"
+               data-i18n-placeholder="placeholder" placeholder="e.g. panadol, بنادول, bnadol">
+      </div>
+      <ul id="suggestions" class="suggestions" hidden></ul>
+      <div class="row">
+        <button id="checkBtn" class="primary" type="button" data-i18n="check">Check interactions</button>
+        <button id="clearBtn" class="ghost" type="button" data-i18n="clear">Clear</button>
+      </div>
+    </section>
+
+    <div class="notice" id="disclaimer" data-i18n="disclaimer">
+      Educational project, not medical advice. Always consult a pharmacist or doctor.
+    </div>
+    <div class="notice warn" id="dataNotice" hidden></div>
+
+    <section id="results" class="results">
+      <div id="emptyState" class="state">
+        <div class="state-icon">🧪</div>
+        <h3 data-i18n="emptyTitle">Add a medicine</h3>
+        <p data-i18n="emptyText">Type one medicine to read about it, or two or more to check interactions.</p>
+      </div>
+      <div id="loadingState" class="state" hidden>
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div>
+      </div>
+      <div id="errorState" class="state error" hidden>
+        <div class="state-icon">⚠️</div>
+        <h3 data-i18n="errorTitle">Something went wrong</h3>
+        <p id="errorText"></p>
+      </div>
+      <div id="resultsBody" hidden></div>
+    </section>
+
+    <section id="graphSection" class="card glass" hidden>
+      <h3 data-i18n="graphTitle">Interaction graph</h3>
+      <div id="graphBox" class="graph-box"></div>
+    </section>
+  </main>
+
+  <section class="wrap strip" id="features">
+    <div class="panel p1">
+      <p data-i18n="p1Text">Start with one medicine or a full list</p>
+      <a href="#check" data-i18n="p1Link">Start checking</a>
+    </div>
+    <div class="panel p2">
+      <div class="cards" id="cards">
+        <div class="pcard on"><b class="pic i1">🔤</b><span data-i18n="c1">Type in Arabic, English or Franco, even with spelling mistakes</span></div>
+        <div class="pcard"><b class="pic i2">🚦</b><span data-i18n="c2">Warnings ranked from most to least severe</span></div>
+        <div class="pcard"><b class="pic i3">🕸️</b><span data-i18n="c3">Risky groups of 3+ medicines are found automatically</span></div>
+        <div class="pcard"><b class="pic i4">📋</b><span data-i18n="c4">Open any medicine to read its basic information</span></div>
+      </div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="panel p3">
+      <div class="cap-mini" aria-hidden="true"></div>
+      <div class="stat">
+        <b id="statDrugs">–</b>
+        <span data-i18n="statText">medicines in the database</span>
+        <small><span id="statInter">–</span> <span data-i18n="statInter">known interactions</span></small>
+      </div>
+    </div>
+  </section>
+<footer class="footer" id="about"><span data-i18n="footer">Created by Ahmed Mohamed Mostafa</span><br><small>Drug data: eg-drugs by Mahmoud Mohamed (CC BY 4.0)</small></footer>
+ 
+  <script src="pharmagraph.js"></script>
+  <script src="info.js"></script>
+  <script src="graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

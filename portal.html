@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Malo Dwaa | الملف الطبي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .portal-wrap{max-width:980px;margin:30px auto;padding:0 18px}
+    .portal-card{background:var(--card);border:1px solid var(--border);backdrop-filter:blur(18px);border-radius:22px;padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+    .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .portal-card h2,.portal-card h3{margin-bottom:12px}
+    .portal-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+    .portal-form label{display:block;font-weight:700;font-size:.9rem}
+    .portal-form input,.portal-form select,.portal-form textarea{width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit}
+    .portal-form textarea{min-height:80px}
+    .portal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .portal-list{padding-inline-start:20px}.portal-list li{margin:7px 0}
+    .portal-muted{color:var(--muted);font-size:.9rem}.portal-status{padding:10px 14px;border-radius:12px;background:rgba(139,92,246,.14);margin:12px 0}
+    .portal-hidden{display:none!important}.portal-item{padding:12px;border:1px solid var(--border);border-radius:12px;margin:8px 0}
+    .danger{background:#8b2635!important}.topbar a{color:var(--text);text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <header class="topbar">
+    <div class="brand"><span>💊</span><span>Malo Dwaa</span></div>
+    <nav class="nav"><a href="index.html">فاحص الأدوية</a><a href="#account">حسابي</a></nav>
+    <div class="actions"><a class="pill" href="index.html">الرئيسية</a></div>
+  </header>
+
+  <main class="portal-wrap">
+    <section class="portal-card">
+      <h1>الملف الطبي للمريض والطبيب</h1>
+      <p class="portal-muted">سجل الأمراض والحساسية والأدوية، وشارك ملفك مع طبيب بعد موافقتك.</p>
+      <div id="setupWarning" class="notice warn portal-hidden">يجب ضبط رابط ومفتاح Supabase في ملف supabase-config.js وتشغيل ملف SQL المرفق أولًا.</div>
+      <div id="status" class="portal-status" role="status">جاري تجهيز الاتصال...</div>
+    </section>
+
+    <section id="authPanel" class="portal-card">
+      <h2>تسجيل الدخول أو إنشاء حساب</h2>
+      <div class="portal-form">
+        <label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" required></label>
+        <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <label id="nameWrap">الاسم الكامل<input id="fullName" autocomplete="name"></label>
+        <label id="roleWrap">نوع الحساب<select id="role"><option value="patient">مريض</option><option value="doctor">طبيب</option></select></label>
+        <label id="specialtyWrap" class="portal-hidden">التخصص الطبي<input id="specialty" placeholder="مثال: باطنة"></label>
+      </div>
+      <div class="portal-actions">
+        <button class="primary" id="signupBtn" type="button">إنشاء حساب</button>
+        <button class="ghost" id="loginBtn" type="button">تسجيل الدخول</button>
+      </div>
+      <p class="portal-muted">كلمة المرور لا تقل عن 8 أحرف. قد يطلب منك تأكيد البريد الإلكتروني حسب إعدادات Supabase.</p>
+    </section>
+
+    <section id="patientPanel" class="portal-hidden">
+      <div class="portal-card">
+        <div class="portal-actions" style="justify-content:space-between;align-items:center">
+          <div><h2 id="welcome">ملفي الطبي</h2><p class="portal-muted">بياناتك لا يراها الطبيب إلا بعد منح صلاحية الوصول.</p></div>
+          <button class="ghost" id="logoutPatient">تسجيل الخروج</button>
+        </div>
+        <h3>البيانات الأساسية</h3>
+        <div class="portal-form">
+          <label>الاسم<input id="pName"></label>
+          <label>تاريخ الميلاد<input id="pDob" type="date"></label>
+          <label>رقم الهاتف<input id="pPhone" type="tel"></label>
+          <label>النوع (اختياري)<select id="pGender"><option value="">أفضل عدم التحديد</option><option value="male">ذكر</option><option value="female">أنثى</option><option value="other">آخر</option></select></label>
+        </div>
+        <div class="portal-actions"><button class="primary" id="saveProfile">حفظ البيانات</button></div>
+      </div>
+
+      <div class="portal-grid">
+        <section class="portal-card">
+          <h3>الأمراض والحالات الصحية</h3>
+          <div class="portal-form"><label>اسم المرض أو الحالة<input id="diseaseName" placeholder="مثال: السكري"></label><label>ملاحظات<textarea id="diseaseNotes"></textarea></label></div>
+          <button class="primary" id="addDisease">إضافة الحالة</button><div id="diseaseList"></div>
+        </section>
+        <section class="portal-card">
+          <h3>الحساسية</h3>
+          <div class="portal-form"><label>الدواء أو المادة<input id="allergyName" placeholder="مثال: Penicillin"></label><label>الأعراض<textarea id="allergyReaction" placeholder="ما الأعراض التي حدثت؟"></textarea></label><label>الحالة<select id="allergyStatus"><option value="confirmed">مؤكدة</option><option value="suspected">مشتبه بها</option></select></label></div>
+          <button class="primary" id="addAllergy">إضافة حساسية</button><div id="allergyList"></div>
+        </section>
+        <section class="portal-card">
+          <h3>الأدوية الحالية والسابقة</h3>
+          <div class="portal-form"><label>اسم الدواء<input id="medName"></label><label>الجرعة كما وصفها الطبيب<input id="medDose" placeholder="مثال: حسب الروشتة"></label><label>تاريخ البداية<input id="medStart" type="date"></label><label>تاريخ النهاية<input id="medEnd" type="date"></label><label>الحالة<select id="medActive"><option value="true">يستخدمه حاليًا</option><option value="false">استخدام سابق</option></select></label></div>
+          <button class="primary" id="addMedication">إضافة دواء للسجل</button><div id="medicationList"></div>
+        </section>
+      </div>
+      <section class="portal-card">
+        <h3>طلبات الأطباء للوصول إلى ملفك</h3>
+        <p class="portal-muted">وافق فقط على طبيب تعرفه وتريد مشاركة بياناتك معه.</p><div id="accessRequests"></div>
+      </section>
+    </section>
+
+    <section id="doctorPanel" class="portal-hidden">
+      <div class="portal-card">
+        <div class="portal-actions" style="justify-content:space-between"><div><h2 id="doctorWelcome">لوحة الطبيب</h2><p class="portal-muted">اطلب الوصول لملف مريض باستخدام بريده الإلكتروني. الوصول يتطلب موافقة المريض.</p></div><button class="ghost" id="logoutDoctor">تسجيل الخروج</button></div>
+        <div class="portal-form"><label>بريد المريض الإلكتروني<input id="patientEmail" type="email"></label></div>
+        <button class="primary" id="requestAccess">إرسال طلب وصول</button>
+        <h3 style="margin-top:22px">المرضى الذين وافقوا على مشاركة ملفاتهم</h3><div id="doctorPatients"></div>
+      </div>
+      <section id="doctorPatientRecord" class="portal-card portal-hidden">
+        <h3 id="recordTitle">ملف المريض</h3><div id="recordData"></div>
+        <h3 style="margin-top:18px">إضافة وصفة طبية</h3>
+        <p class="portal-muted">تسجيل ما وصفه الطبيب بالفعل فقط. لا يقدم الموقع اقتراحات علاجية أو جرعات.</p>
+        <div class="portal-form"><label>اسم الدواء<input id="rxDrug"></label><label>الجرعة المكتوبة<input id="rxDose"></label><label>التعليمات<textarea id="rxInstructions"></textarea></label><label>تاريخ الوصفة<input id="rxDate" type="date"></label></div>
+        <button class="primary" id="savePrescription">حفظ الوصفة</button>
+        <div id="prescriptionList"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="portal.js"></script>
+</body></html>

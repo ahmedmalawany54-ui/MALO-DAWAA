@@ -1,0 +1,31 @@
+/* Interaction graph */
+.graph-box { position: relative; touch-action: none; }
+.graph-box svg { display: block; touch-action: none; }
+
+.g-edge { stroke: var(--none); stroke-linecap: round; opacity: .9; transition: opacity .2s; }
+.g-edge.major { stroke: var(--major); filter: drop-shadow(0 0 4px rgba(255, 93, 108, .55)); }
+.g-edge.moderate { stroke: var(--moderate); }
+.g-edge.minor { stroke: var(--minor); }
+
+.g-node { cursor: grab; transition: opacity .2s; }
+.g-node:active { cursor: grabbing; }
+.g-circle { fill: var(--accent); stroke: var(--bg); stroke-width: 3; }
+.g-circle.major { stroke: var(--major); }
+.g-circle.moderate { stroke: var(--moderate); }
+.g-circle.minor { stroke: var(--minor); }
+.g-circle.none { stroke: var(--muted); stroke-dasharray: 3 3; }   /* no interaction found (not "safe") */
+.g-node:hover .g-circle { filter: brightness(1.25); }
+
+.g-label { fill: var(--text); font-size: 14px; font-weight: 600; paint-order: stroke; stroke: var(--bg);
+  stroke-width: 4px; stroke-linejoin: round; pointer-events: none; user-select: none; }
+
+/* hovering a drug: it and its interactions stay clear, the rest fades */
+.focus .g-edge:not(.hot) { opacity: .1; }
+.focus .g-node:not(.hot) { opacity: .3; }
+
+.glegend { position: absolute; bottom: 10px; inset-inline-start: 12px; display: flex; gap: 12px; font-size: .78rem; color: var(--muted); }
+.ldot::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 5px; background: var(--none); }
+.ldot.major::before { background: var(--major); }
+.ldot.moderate::before { background: var(--moderate); }
+.ldot.minor::before { background: var(--minor); }
+.gempty { position: absolute; top: 12px; inset-inline: 16px; text-align: center; font-size: .85rem; color: var(--muted); }
