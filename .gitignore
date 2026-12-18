@@ -1,0 +1,4 @@
+*.exe
+build/
+data/eg_drugs_source.csv
+data/egyptian_drugs_source.csv
